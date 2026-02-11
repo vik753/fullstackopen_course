@@ -1,35 +1,66 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { Person } from "./components/Person";
+import { Loading } from "./components/Loading.tsx";
+import { ErrorComponent } from "./components/ErrorComponent.tsx";
+
+export type Person = {
+  name: string;
+  number: string;
+  id: string;
+};
+
+const getPersons = async (setLoading: () => void): Promise<Person[]> => {
+  setLoading();
+  const response = await axios.get<Person[]>("http://localhost:3001/persons");
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  return response.data;
+};
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [persons, setPersons] = useState<Person[]>([]);
+  const [error, setError] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    getPersons(() => setIsLoading(true))
+      .then((personsData) => {
+        setError("");
+        setPersons(personsData);
+      })
+      .catch((err) => {
+        const newError =
+          err instanceof Error
+            ? `We can't get persons. Please try again later. ${err.message}`
+            : "We can't get persons. Please try again later.";
+        setError(newError);
+      })
+      .finally(() => setIsLoading(false));
+  }, []);
+
+  if (error.length > 0) {
+    return <ErrorComponent error={error} />;
+  }
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "6px",
+        margin: "24px",
+      }}
+    >
+      {persons.map((person) => (
+        <Person key={person.id} person={person} />
+      ))}
+    </div>
+  );
 }
 
-export default App
+export default App;
