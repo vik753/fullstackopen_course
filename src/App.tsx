@@ -3,6 +3,7 @@ import axios from "axios";
 import { Person } from "./components/Person";
 import { Loading } from "./components/Loading.tsx";
 import { ErrorComponent } from "./components/ErrorComponent.tsx";
+import styles from "./App.module.scss";
 
 export type Person = {
   name: string;
@@ -47,15 +48,7 @@ function App() {
   }
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        gap: "6px",
-        margin: "24px",
-      }}
-    >
+    <div className={styles.container}>
       {persons.map((person) => (
         <Person key={person.id} person={person} />
       ))}

@@ -1,24 +1,11 @@
 import type { Person as PersonType } from "../App";
+import styles from "./Person.module.scss";
 
 export const Person = ({ person }: { person: PersonType }) => {
   return (
-    <div
-      key={person.id}
-      style={{
-        display: "flex",
-        padding: "6px",
-        backgroundColor: "lightgrey",
-        borderRadius: "6px",
-        width: "fit-content",
-        minWidth: "300px",
-      }}
-    >
-      <p style={{ paddingRight: "6px", minWidth: "150px", margin: "0" }}>
-        {person.name}
-      </p>
-      <p style={{ paddingRight: "6px", minWidth: "100px", margin: "0" }}>
-        {person.number}
-      </p>
+    <div key={person.id} className={styles.container}>
+      <p className={styles.name}>{person.name}</p>
+      <p className={styles.number}>{person.number}</p>
     </div>
   );
 };

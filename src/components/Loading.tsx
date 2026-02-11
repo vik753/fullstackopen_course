@@ -1,13 +1,3 @@
-export const Loading = () => (
-  <div
-    style={{
-      color: "teal",
-      width: "fit-content",
-      margin: "auto",
-      marginTop: "50vh",
-      fontSize: "20px",
-    }}
-  >
-    ...Loading
-  </div>
-);
+import styles from "./Loading.module.scss";
+
+export const Loading = () => <div className={styles.loading}>...Loading</div>;
