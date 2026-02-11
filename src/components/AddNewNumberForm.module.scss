@@ -1,0 +1,27 @@
+ .form {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+ }
+
+ .row {
+   display: flex;
+   gap: 6px;
+   width: 300px;
+   justify-content: space-between;
+ }
+
+.submitButton {
+  margin-top: 12px;
+  padding: 6px 12px;
+  width: fit-content;
+  align-self: center;
+  background-color: lightgreen;
+  border-color: lightgreen;
+  border-radius: 6px;
+  cursor: pointer;
+  &:hover {
+    background-color: green;
+    color: white;
+  }
+}
