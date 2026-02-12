@@ -6,35 +6,32 @@ export type PersonType = {
   id: string;
 };
 
+const BASE_URL = "http://localhost:3001/persons";
+
 export const PersonService = {
   getPersons: async (): Promise<PersonType[]> => {
     try {
-      const response = await axios.get<PersonType[]>(
-        "http://localhost:3001/persons",
-      );
+      const response = await axios.get<PersonType[]>(BASE_URL);
       await new Promise((resolve) => setTimeout(resolve, 2000));
       return response.data;
     } catch (err) {
-      const error =
+      throw new Error(
         err instanceof Error
-          ? `We can't get persons. Please try again later. ${err.message}`
-          : "We can't get persons. Please try again later.";
-      throw new Error(error);
+          ? err.message
+          : "We can't get persons. Please try again later.",
+      );
     }
   },
   postNewPerson: async (person: Partial<PersonType>): Promise<PersonType> => {
     try {
-      const response = await axios.post(
-        "http://localhost:3001/persons",
-        person,
-      );
+      const response = await axios.post(BASE_URL, person);
       return response.data;
     } catch (err) {
-      const error =
+      throw new Error(
         err instanceof Error
-          ? `We can't add a new person. Please try again later. ${err.message}`
-          : "We can't add a new person. Please try again later.";
-      throw new Error(error);
+          ? err.message
+          : "We can't add a new person. Please try again later.",
+      );
     }
   },
 };
