@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import type { Person } from "../App.tsx";
+import type { PersonType } from "../services/person.service.ts";
 import styles from "./AddNewNumberForm.module.scss";
 
 export const AddNewNumberForm = ({
   postNewPerson,
 }: {
-  postNewPerson: (person: Partial<Person>) => Promise<Person>;
+  postNewPerson: (person: Partial<PersonType>) => Promise<void>;
 }) => {
   const [name, setName] = useState<string>("");
   const [number, setNumber] = useState<string>("");
@@ -13,10 +13,7 @@ export const AddNewNumberForm = ({
   const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     const newRowPerson = { name, number };
-    const newPerson = await postNewPerson(newRowPerson);
-    window.alert(
-      `The new Person has been added successfully {name: ${newPerson.name}, number: ${newPerson.number}}`,
-    );
+    await postNewPerson(newRowPerson);
     setName("");
     setNumber("");
   };
