@@ -34,4 +34,15 @@ export const PersonService = {
       );
     }
   },
+  deletePerson: async (id: string): Promise<void> => {
+    try {
+      await axios.delete(`${BASE_URL}/${id}`);
+    } catch (err) {
+      throw new Error(
+        err instanceof Error
+          ? err.message
+          : "We can't delete a person. Please try again later.",
+      );
+    }
+  },
 };

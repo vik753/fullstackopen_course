@@ -12,6 +12,7 @@ export const AddNewNumberForm = ({
 
   const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
+    if (!name || !number) return;
     const newRowPerson = { name, number };
     await postNewPerson(newRowPerson);
     setName("");
@@ -41,6 +42,7 @@ export const AddNewNumberForm = ({
         />
       </div>
       <button
+        disabled={!name || !number}
         className={styles.submitButton}
         type="submit"
         onClick={handleSubmit}

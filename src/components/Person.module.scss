@@ -18,3 +18,23 @@
   min-width: 100px;
   margin: 0;
 }
+
+.deleteButton {
+  cursor: pointer;
+  background-color: transparent;
+  color: #B44159;
+  border: none;
+  border-radius: 6px;
+
+  &:hover {
+    color: #7A2436;
+  }
+  &:active {
+    color: black;
+  }
+
+  > svg {
+    width: 18px;
+    height: 18px;
+  }
+}

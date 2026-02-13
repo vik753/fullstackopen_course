@@ -51,6 +51,23 @@ function App() {
     }
   };
 
+  const handleDeletePerson = async (id: string) => {
+    setIsLoading(true);
+    try {
+      setError("");
+      await PersonService.deletePerson(id);
+      setPersons(persons.filter((person) => person.id !== id));
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? `Error: ${err.message}. We can't delete a person. Please try again later.`
+          : "Error. We can't delete a person. Please try again later.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   if (error.length > 0) {
     return <ErrorComponent error={error} />;
   }
@@ -70,7 +87,11 @@ function App() {
           <div className={styles.container}>
             <h2>Phonebook</h2>
             {persons.map((person) => (
-              <Person key={person.id} person={person} />
+              <Person
+                key={person.id}
+                person={person}
+                deletePerson={handleDeletePerson}
+              />
             ))}
           </div>
         </>
