@@ -34,6 +34,18 @@ export const PersonService = {
       );
     }
   },
+  editPerson: async (person: PersonType): Promise<void> => {
+    try {
+      const response = await axios.put(`${BASE_URL}/${person.id}`, person);
+      return response.data;
+    } catch (err) {
+      throw new Error(
+        err instanceof Error
+          ? err.message
+          : "We can't edit this person. Please try again later.",
+      );
+    }
+  },
   deletePerson: async (id: string): Promise<void> => {
     try {
       await axios.delete(`${BASE_URL}/${id}`);

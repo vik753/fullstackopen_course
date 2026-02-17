@@ -23,11 +23,13 @@ export const Person = ({
     <div key={person.id} className={styles.container}>
       <p className={styles.name}>{person.name}</p>
       <p className={styles.number}>{person.number}</p>
-      <Tooltip text={"Delete"}>
-        <button className={styles.deleteButton} onClick={handleDelete}>
-          <TbTrashX />
-        </button>
-      </Tooltip>
+      <div className={styles.deleteButtonContainer}>
+        <Tooltip text={"Delete"}>
+          <button className={styles.deleteButton} onClick={handleDelete}>
+            <TbTrashX />
+          </button>
+        </Tooltip>
+      </div>
     </div>
   );
 };

@@ -34,7 +34,46 @@ function App() {
     getPersonsFn();
   }, []);
 
+  const editPerson = async (person: PersonType) => {
+    try {
+      setIsLoading(true);
+      setError("");
+      const newPerson = await PersonService.editPerson(person);
+      const newPersons = persons.map((p) =>
+        p.id === person.id ? newPerson : p,
+      );
+      setPersons(() => newPersons as PersonType[]);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "We can't edit this person. Please try again later.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const checkNewPerson = (
+    personName: PersonType["name"] | undefined,
+  ): PersonType["id"] | null => {
+    return persons.filter((person) => person.name === personName)[0]?.id;
+  };
+
   const postNewPerson = async (person: Partial<PersonType>) => {
+    const personId = checkNewPerson(person.name);
+
+    if (personId) {
+      const shouldRewritePersonNumber = window.confirm(
+        `Person with name ${person.name} already exists. Do you want to rewrite their phone number?`,
+      );
+      if (!shouldRewritePersonNumber) {
+        return;
+      }
+      await editPerson({ id: personId, ...person } as PersonType);
+      return;
+    }
+
     try {
       setIsLoading(true);
       setError("");
