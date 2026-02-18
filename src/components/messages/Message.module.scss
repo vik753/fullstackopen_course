@@ -1,0 +1,44 @@
+.message {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    display: flex;
+    opacity: 0;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 6px;
+    animation: slideInOut 2s ease-in-out forwards;
+}
+
+.positive {
+    color: green;
+    border: 1px solid green;
+    background-color: #E3FAF1;
+    animation-duration: 4.8s;
+}
+
+.negative {
+    color: red;
+    border: 1px solid red;
+    background-color: #FAE3E3;
+    animation-duration: 1.8s;
+}
+
+@keyframes slideInOut {
+    0% {
+        transform: translateX(calc(-100% - 24px));
+        opacity: 0;
+    }
+    10% {
+        transform: translateX(0);
+        opacity: 0.8;
+    }
+    90% {
+        transform: translateX(0);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateX(calc(-100% - 24px));
+        opacity: 0;
+    }
+}

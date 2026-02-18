@@ -1,30 +1,41 @@
 import { useEffect, useState } from "react";
 import { Person } from "./components/Person";
 import { Loading } from "./components/Loading.tsx";
-import { ErrorComponent } from "./components/ErrorComponent.tsx";
 import { AddNewNumberForm } from "./components/AddNewNumberForm.tsx";
 import { type PersonType, PersonService } from "./services/person.service";
 import styles from "./App.module.scss";
+import { Message, type MessageType } from "./components/messages/Message.tsx";
 
 function App() {
   const [persons, setPersons] = useState<PersonType[]>([]);
-  const [error, setError] = useState<string>("");
+  const [message, setMessage] = useState<MessageType | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [showLayout, setShowLayout] = useState<boolean>(false);
+
+  const setErrorMessage = (text: string) => {
+    setMessage({ message: text, type: "negative" });
+    setTimeout(() => setMessage(null), 5000);
+  };
+
+  const setPositiveMessage = (text: string) => {
+    setMessage({ message: text, type: "positive" });
+    setTimeout(() => setMessage(null), 5000);
+  };
 
   useEffect(() => {
     const getPersonsFn = async () => {
       setIsLoading(true);
       try {
         const personsData = await PersonService.getPersons();
-        setError("");
+        setMessage(null);
         setPersons(personsData);
+        setPositiveMessage("Persons successfully loaded!");
       } catch (err) {
-        setError(
+        const errorMessage =
           err instanceof Error
             ? err.message
-            : "We can't get persons. Please try again later.",
-        );
+            : "We can't get persons. Please try again later.";
+        setErrorMessage(errorMessage);
       } finally {
         setIsLoading(false);
         setShowLayout(true);
@@ -37,18 +48,19 @@ function App() {
   const editPerson = async (person: PersonType) => {
     try {
       setIsLoading(true);
-      setError("");
+      setMessage(null);
       const newPerson = await PersonService.editPerson(person);
       const newPersons = persons.map((p) =>
         p.id === person.id ? newPerson : p,
       );
       setPersons(() => newPersons as PersonType[]);
+      setPositiveMessage("Person successfully updated!");
     } catch (err) {
-      setError(
+      const errorMessage =
         err instanceof Error
-          ? err.message
-          : "We can't edit this person. Please try again later.",
-      );
+          ? `We can't update ${person.name}. Please try again later. ${err.message}`
+          : "We can't update this person. Please try again later.";
+      setErrorMessage(errorMessage);
     } finally {
       setIsLoading(false);
     }
@@ -76,15 +88,16 @@ function App() {
 
     try {
       setIsLoading(true);
-      setError("");
+      setMessage(null);
       const newPerson = await PersonService.postNewPerson(person);
       setPersons(() => [...persons, newPerson]);
+      setPositiveMessage("Person successfully added!");
     } catch (err) {
-      setError(
+      const errorMessage =
         err instanceof Error
           ? err.message
-          : "We can't add a new person. Please try again later.",
-      );
+          : "We can't add a new person. Please try again later.";
+      setErrorMessage(errorMessage);
     } finally {
       setIsLoading(false);
     }
@@ -93,23 +106,20 @@ function App() {
   const handleDeletePerson = async (id: string) => {
     setIsLoading(true);
     try {
-      setError("");
+      setMessage(null);
       await PersonService.deletePerson(id);
       setPersons(persons.filter((person) => person.id !== id));
+      setPositiveMessage("Person successfully deleted!");
     } catch (err) {
-      setError(
+      const errorMessage =
         err instanceof Error
           ? `Error: ${err.message}. We can't delete a person. Please try again later.`
-          : "Error. We can't delete a person. Please try again later.",
-      );
+          : "Error. We can't delete a person. Please try again later.";
+      setErrorMessage(errorMessage);
     } finally {
       setIsLoading(false);
     }
   };
-
-  if (error.length > 0) {
-    return <ErrorComponent error={error} />;
-  }
 
   if (isLoading) {
     return <Loading />;
@@ -133,6 +143,13 @@ function App() {
               />
             ))}
           </div>
+          {message && (
+            <Message
+              key={message.message}
+              message={message.message}
+              type={message.type}
+            />
+          )}
         </>
       )}
     </>
